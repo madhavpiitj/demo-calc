@@ -1,0 +1,436 @@
+/* ---- Design tokens ---- */
+:root {
+  color-scheme: light;
+  --background: oklch(0.96 0.03 84);
+  --foreground: oklch(0.28 0.08 271);
+  --card: oklch(0.98 0.02 84);
+  --primary: oklch(0.7 0.16 38);
+  --primary-foreground: oklch(0.99 0.01 84);
+  --secondary: oklch(0.92 0.04 84);
+  --muted-foreground: oklch(0.48 0.06 271);
+  --destructive: oklch(0.55 0.22 27);
+  --border: oklch(0.28 0.08 271);
+  --input: oklch(0.98 0.02 84);
+  --ring: oklch(0.7 0.16 38);
+  --radius: 0.25rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.22 0.06 271);
+  --foreground: oklch(0.95 0.03 84);
+  --card: oklch(0.27 0.06 271);
+  --primary: oklch(0.72 0.16 38);
+  --primary-foreground: oklch(0.99 0.01 84);
+  --secondary: oklch(0.32 0.06 271);
+  --muted-foreground: oklch(0.72 0.04 84);
+  --destructive: oklch(0.7 0.19 22);
+  --border: oklch(0.95 0.03 84);
+  --input: oklch(0.27 0.06 271);
+  --ring: oklch(0.72 0.16 38);
+}
+
+/* ---- Base ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+.shell {
+  width: 100%;
+  max-width: 42rem;
+}
+
+/* ---- Cards ---- */
+.card {
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 1.5rem;
+  box-shadow: 6px 6px 0 0 var(--foreground);
+}
+
+.card + .card {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 2rem;
+  }
+}
+
+/* ---- Header ---- */
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--primary);
+}
+
+.title {
+  margin-top: 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .title {
+    font-size: 1.875rem;
+  }
+}
+
+/* ---- Buttons & inputs shared ---- */
+.icon-btn {
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--secondary);
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icon-lg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.icon-sm {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* Theme icon visibility */
+.icon-sun {
+  display: none;
+}
+.dark .icon-sun {
+  display: block;
+}
+.dark .icon-moon {
+  display: none;
+}
+
+/* ---- Step labels ---- */
+.step-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.step-label--spaced {
+  margin-top: 2rem;
+}
+
+/* ---- Inputs ---- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.field input {
+  width: 100%;
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius);
+  background: var(--input);
+  padding: 0.75rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.field input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.6;
+}
+
+/* ---- Operation buttons ---- */
+.grid-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.op-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius);
+  padding: 1rem 0.75rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.op-btn span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.op-btn:hover,
+.op-btn.active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* ---- Result ---- */
+.result-section {
+  margin-top: 2rem;
+}
+
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.result-head .step-label {
+  margin-bottom: 0;
+}
+
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: none;
+  background: none;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.text-btn:hover {
+  color: var(--primary);
+}
+
+.text-btn--danger:hover {
+  color: var(--destructive);
+}
+
+.result-box {
+  margin-top: 0.75rem;
+  min-height: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.result-box--empty {
+  background: var(--primary);
+}
+
+.result-box--error {
+  border-color: var(--destructive);
+  background: color-mix(in oklab, var(--destructive) 12%, transparent);
+}
+
+.result-placeholder {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--primary-foreground);
+  opacity: 0.8;
+}
+
+.icon-equal {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.result-value {
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  word-break: break-all;
+}
+
+@media (min-width: 640px) {
+  .result-value {
+    font-size: 3rem;
+  }
+}
+
+.result-error {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--destructive);
+}
+
+.tip {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+}
+
+/* ---- History ---- */
+.history-empty {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.history-list {
+  list-style: none;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 2px solid color-mix(in oklab, var(--foreground) 15%, transparent);
+  border-radius: var(--radius);
+  background: var(--background);
+  padding: 0.625rem 1rem;
+}
+
+.history-expr {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.history-result {
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* ---- Utilities ---- */
+.hidden {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---- Result animation ---- */
+@keyframes result-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  60% {
+    transform: translateY(0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop {
+  animation: result-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}

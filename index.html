@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arithmetic Calculator</title>
+    <meta
+      name="description"
+      content="A clean two-input calculator for addition, subtraction, multiplication, and division — with history, keyboard support, and dark mode."
+    />
+    <script>
+      // Apply saved theme before paint to avoid a flash.
+      (function () {
+        try {
+          var t = localStorage.getItem("calc-theme");
+          if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="shell">
+        <!-- Calculator card -->
+        <section class="card">
+          <header class="card-header">
+            <div>
+              <p class="eyebrow">Web Calculator</p>
+              <h1 class="title">Two-Number Arithmetic</h1>
+            </div>
+            <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle dark mode">
+              <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+          </header>
+
+          <h2 class="step-label">Step 1: Enter Numbers</h2>
+          <div class="grid-2">
+            <div class="field">
+              <label for="num-a">First Number</label>
+              <input id="num-a" type="number" inputmode="decimal" placeholder="0" />
+            </div>
+            <div class="field">
+              <label for="num-b">Second Number</label>
+              <input id="num-b" type="number" inputmode="decimal" placeholder="0" />
+            </div>
+          </div>
+
+          <h2 class="step-label step-label--spaced">Step 2: Choose Operation</h2>
+          <div class="grid-4" id="op-buttons">
+            <button type="button" class="op-btn" data-op="add" aria-label="Add">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+              <span>Add</span>
+            </button>
+            <button type="button" class="op-btn" data-op="subtract" aria-label="Subtract">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+              <span>Subtract</span>
+            </button>
+            <button type="button" class="op-btn" data-op="multiply" aria-label="Multiply">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              <span>Multiply</span>
+            </button>
+            <button type="button" class="op-btn" data-op="divide" aria-label="Divide">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><circle cx="12" cy="6" r="1"/><circle cx="12" cy="18" r="1"/></svg>
+              <span>Divide</span>
+            </button>
+          </div>
+
+          <div class="result-section">
+            <div class="result-head">
+              <h2 class="step-label">Result</h2>
+              <button id="reset-btn" type="button" class="text-btn">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                Reset
+              </button>
+            </div>
+
+            <div id="result-box" class="result-box result-box--empty" role="status" aria-live="polite">
+              <p id="result-empty" class="result-placeholder">Enter two numbers and pick an operation.</p>
+              <svg id="result-equal" class="icon-equal hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>
+              <span id="result-value" class="result-value hidden"></span>
+              <p id="result-error" class="result-error hidden"></p>
+            </div>
+
+            <p class="tip">
+              Tip: use your keyboard — <kbd>+</kbd> <kbd>−</kbd> <kbd>*</kbd> <kbd>/</kbd> to calculate,
+              <kbd>Esc</kbd> to reset.
+            </p>
+          </div>
+        </section>
+
+        <!-- History card -->
+        <section class="card">
+          <div class="result-head">
+            <h2 class="step-label">Calculation History</h2>
+            <button id="clear-history" type="button" class="text-btn text-btn--danger hidden">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Clear
+            </button>
+          </div>
+          <p id="history-empty" class="history-empty">No calculations yet. Your results will appear here.</p>
+          <ul id="history-list" class="history-list"></ul>
+        </section>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
